@@ -1,6 +1,5 @@
 package com.campus.CampusTechHub.dto;
 
-import com.campus.CampusTechHub.entity.WorkShopStatus;
 import jakarta.validation.constraints.*;
 
 import java.time.Instant;
@@ -28,9 +27,6 @@ public record WorkShopRequest(
         Instant scheduledAt,
 
         @Positive(message = "La capacidad max debe ser mayor que cero")
-        int maxCapacity,
-
-        @NotNull(message = "El estado es obligatorio")
-        WorkShopStatus status
+        int maxCapacity
 ) {
 }
