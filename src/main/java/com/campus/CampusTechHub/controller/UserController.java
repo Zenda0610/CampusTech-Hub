@@ -1,5 +1,11 @@
 package com.campus.CampusTechHub.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 import com.campus.CampusTechHub.dto.UserRequest;
 import com.campus.CampusTechHub.dto.UserResponse;
 import com.campus.CampusTechHub.service.UserService;
@@ -11,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Usuarios")
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -21,6 +29,14 @@ public class UserController {
     }
 
     @PostMapping
+    @Operation(summary = "Crear una cuenta", description = "Registra una cuenta USER o ADMIN. Requiere ADMIN.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Recurso creado"),
+            @ApiResponse(responseCode = "400", description = "Petición inválida"),
+            @ApiResponse(responseCode = "401", description = "Autenticación requerida"),
+            @ApiResponse(responseCode = "403", description = "Permiso insuficiente"),
+            @ApiResponse(responseCode = "409", description = "Conflicto de negocio")
+    })
     public ResponseEntity<UserResponse> create(
             @Valid @RequestBody UserRequest request
     ) {
