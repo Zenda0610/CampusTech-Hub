@@ -27,12 +27,13 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional
     public UserResponse createUser(UserRequest request){
         if (userRepository.existsByEmail(request.email())){
             throw new ResponseStatusException(HttpStatus.CONFLICT,"El correo ya esta registrado");
         }
         if (request.password().getBytes(StandardCharsets.UTF_8).length > 72){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"La contraseña no puede superar los 72 caracteres");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"La contraseña no puede superar los 72 bytes en UTF-8");
         }
 
         String passwordHash = passwordEncoder.encode(request.password());

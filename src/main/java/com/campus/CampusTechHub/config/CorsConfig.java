@@ -35,6 +35,7 @@ public class CorsConfig {
                 "Content-Type"
         ));
 
+        configuration.setExposedHeaders(List.of("Location"));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =

@@ -23,10 +23,10 @@ public record WorkShopRequest(
         String category,
 
         @NotNull(message = "La fecha y hora son obligatorias")
-        @Future(message = "La fecha y hora deben ser futuras")
         Instant scheduledAt,
 
+        @NotNull(message = "La capacidad máxima es obligatoria")
         @Positive(message = "La capacidad max debe ser mayor que cero")
-        int maxCapacity
+        Integer maxCapacity
 ) {
 }
