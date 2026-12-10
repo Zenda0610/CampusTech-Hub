@@ -32,6 +32,7 @@ public class Enrollment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @ManyToOne(optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
@@ -39,8 +40,16 @@ public class Enrollment {
     @ManyToOne(optional = false)
     @JoinColumn(name = "workshop_id", nullable = false)
     private WorkShop workshop;
+
     @Column(nullable = false)
     private Instant enrolledAt;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "workshopRating_id", nullable = false)
+    private WorkshopRating workshopRating;
+
+
+
 
 
 
