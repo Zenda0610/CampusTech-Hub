@@ -85,3 +85,8 @@ Ejecuta `.\gradlew.bat test` en Windows o `./gradlew test` en Linux o macOS. Las
 | CastroMariaJ | `Maria` |
 | GabrielaRincon06 | `Gaby` |
 | johanserrano200613 | `johan` |
+
+
+Evidencia de los commits
+
+![img.png](img.png)
