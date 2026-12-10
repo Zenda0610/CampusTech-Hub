@@ -1,4 +1,7 @@
 package com.campus.CampusTechHub.dto;
 
-public record RatingResponse() {
+public record RatingResponse(
+        Integer score,
+        String comment,
+) {
 }
